@@ -23,6 +23,61 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:20px;backgrou
 .reader-head .reader-switch{padding:0 0 15px;border:0;gap:10px}.reader-head .reader-switch button{flex:1;min-height:48px;font-size:.98rem;border:1px solid var(--line);padding:10px 14px}.reader-head #topicsViewBtn{background:var(--accent);color:var(--surface);font-weight:750}.reader-head #topicsViewBtn[aria-pressed=true]{box-shadow:inset 0 -3px 0 #0002}.reader-head #fullViewBtn{background:var(--surface);color:var(--ink)}.reader-head #fullViewBtn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}@media(max-width:680px){.reader-head .reader-switch{gap:8px;padding-bottom:13px}.reader-head .reader-switch button{min-height:48px;font-size:.88rem;padding:10px 9px}}
 .aic-tools{border-top:1px solid var(--line);margin-top:12px;padding-top:7px}.aic-tools [hidden]{display:none!important}.aic-actions,.aic-panel{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.aic-label,.aic-hint{font-size:.79rem;color:var(--muted)}.aic-label{margin-right:2px}.aic-control{min-height:36px;font-size:.81rem;padding:5px 9px;white-space:normal}.aic-control[aria-expanded=true]{background:var(--soft);color:var(--accent);border-color:var(--accent)}.aic-panel,.aic-video,.aic-result{margin-top:8px}.aic-hint{margin:4px 0}.aic-status{overflow-wrap:anywhere}.aic-status.error{color:var(--danger)}.aic-panel input{padding:7px 9px;min-height:36px;min-width:0;width:min(210px,100%);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px}.aic-view{position:relative;background:#102633;border-radius:10px;overflow:hidden}.aic-view video{display:block;width:100%;height:min(240px,45vw);object-fit:contain}.aic-view:after{content:'';position:absolute;inset:23% 12%;border:2px solid #97e9f4;border-radius:9px;pointer-events:none}.aic-result{padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--soft);border-radius:8px;overflow-wrap:anywhere}.aic-result p{margin:2px 0 5px}.aic-result details{margin-top:6px}.aic-result summary{cursor:pointer}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 </style>
+<style>
+/* Anteprima compatta: gerarchia di ricerca e dialogo fotocamera. */
+.topbar .wrap{display:grid;grid-template-columns:78px minmax(0,1fr) 78px;min-height:64px;gap:4px;padding-block:6px}
+.topbar .mark{width:37px;height:40px;border-radius:12px}
+.topbar h1{margin:0;text-align:center;font-size:clamp(1.3rem,3.8vw,2rem);line-height:1.13;letter-spacing:-.032em;text-wrap:balance}
+.topbar .top-actions{justify-self:end;gap:4px}
+.topbar .icon-btn,.topbar .install-btn{width:37px;height:38px;min-height:38px;padding:7px;border-radius:10px;justify-content:center}
+.topbar .install-label{display:none}
+#appMain{padding-top:clamp(12px,2.4vw,25px)}
+.search-box{padding:clamp(12px,2.4vw,23px);border-radius:19px;border-top:3px solid var(--accent);box-shadow:0 10px 24px rgba(13,57,79,.09)}
+.search-label{margin-bottom:5px;font-weight:750;color:var(--ink);font-size:.91rem}
+.search-row{gap:7px}
+.search-field{min-width:0}
+#query{height:46px;border-radius:11px;background:var(--soft);border:1px solid var(--line);font-size:1rem}
+#query:focus{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.search-field>svg{top:50%;transform:translateY(-50%)}
+.search-row .primary{min-width:84px;min-height:46px;border-radius:11px;padding:8px 13px;font-weight:750}
+.examples{margin-top:7px;gap:5px}
+.examples .chip{min-height:29px;padding:3px 8px;font-size:.78rem}
+.aic-tools{margin-top:9px;padding-top:8px}
+.aic-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;max-width:535px}
+.aic-actions .aic-control{display:flex;align-items:center;justify-content:center;gap:5px;min-height:39px;padding:5px 3px;border-radius:9px;background:var(--soft);color:var(--accent);font-weight:740;font-size:.82rem;white-space:nowrap}
+.aic-actions .aic-control svg{width:16px;height:16px;flex-shrink:0}
+.aic-actions .aic-control[aria-expanded=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.aic-actions .aic-control:hover{border-color:var(--accent)}
+.source-line{margin-top:7px;font-size:.76rem}
+.source-line svg{width:15px;height:15px}
+#welcome{display:none}
+#searchStatus:empty{display:none}
+.about{margin-top:13px}
+.results-head{margin-top:19px;padding:0 0 9px;border-bottom:1px solid var(--line)}
+.results-head h2{overflow-wrap:anywhere;letter-spacing:-.025em}
+.results-head .check{padding:4px 8px;background:var(--soft);color:var(--accent);border-radius:8px}
+.cards{gap:10px}
+.card{min-width:0;border-left:3px solid var(--accent);border-radius:13px;box-shadow:0 4px 12px rgba(13,57,79,.06)}
+.card .card-head{gap:5px}
+.card h3{line-height:1.2;overflow-wrap:anywhere}
+.card .dose{color:var(--accent);font-weight:760}
+.card .card-bottom{gap:6px}
+.card .choose{min-height:39px}
+body:has(#aicVideoBox[open]){overflow:hidden}
+#aicVideoBox:not([open]){display:none}
+#aicVideoBox{position:fixed;inset:0;margin:auto;padding:clamp(10px,2.1vw,21px);width:min(760px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 16px);overflow:auto;border:1px solid var(--line);border-radius:19px;background:var(--surface);color:var(--ink);box-shadow:0 20px 60px #03151f6e}
+#aicVideoBox::backdrop{background:#071823be}
+.cam-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cam-head h2{margin:0;font-size:clamp(1rem,3vw,1.3rem);line-height:1.2}
+#aicStop{min-height:35px;white-space:nowrap}
+#aicVideoBox .aic-view{margin:auto;width:min(100%,calc((100dvh - 124px)*1.62));aspect-ratio:16/10;border-radius:12px}
+#aicVideoBox .aic-view video{height:100%;width:100%;object-fit:contain}
+#aicVideoBox .aic-view:after{inset:25% 12%;border:2px solid #a7f1f3;border-radius:8px;box-shadow:0 0 0 999px #06141b46}
+#aicVideoBox .aic-hint{text-align:center;margin:8px 0 0}
+#camLive:empty{display:none}
+@media(max-width:530px){.topbar .wrap{grid-template-columns:64px minmax(0,1fr) 64px;min-height:59px;width:calc(100% - 16px)}.topbar .top-actions{gap:2px}.topbar .icon-btn,.topbar .install-btn{width:31px;height:34px;min-height:34px;padding:5px}.topbar .mark{width:31px;height:34px}.topbar h1{font-size:clamp(1.12rem,4.7vw,1.48rem)}#appMain.wrap{width:calc(100% - 18px)}.search-box{padding:10px}.search-row .primary{min-width:65px}.aic-actions .aic-control svg{width:14px;height:14px}.aic-actions .aic-control{font-size:.765rem}.results-head .check{white-space:normal}}
+@media(max-width:355px){.aic-actions .aic-control svg{display:none}.topbar .wrap{grid-template-columns:60px minmax(0,1fr) 60px}.topbar .icon-btn,.topbar .install-btn{width:29px}}
+</style>
 </head>
 <body>
 <svg hidden aria-hidden="true"><defs>
@@ -35,22 +90,21 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:20px;backgrou
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
 <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6m-1-5-9 9M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></symbol>
 </defs></svg>
-<header class="topbar"><div class="wrap"><div class="brand"><div class="mark"><svg aria-hidden="true"><use href="#i-file"/></svg></div><div><strong>Bugiardini</strong><small>Giorgio Sacchi</small></div></div><div class="top-actions"><button id="themeBtn" class="icon-btn" title="Cambia tema" aria-label="Attiva il tema scuro"><svg aria-hidden="true"><use href="#i-theme"/></svg></button><button id="installBtn" class="subtle-btn install-btn"><svg aria-hidden="true"><use href="#i-down"/></svg><span class="install-label">Installa app</span><span class="sr-only" hidden>Installa app</span></button></div></div></header>
+<header class="topbar"><div class="wrap"><div class="mark" aria-hidden="true"><svg><use href="#i-file"/></svg></div><h1>Fogli illustrativi dei medicinali</h1><div class="top-actions"><button id="themeBtn" class="icon-btn" title="Cambia tema" aria-label="Attiva il tema scuro"><svg aria-hidden="true"><use href="#i-theme"/></svg></button><button id="installBtn" class="subtle-btn install-btn" aria-label="Installa app" title="Installa app"><svg aria-hidden="true"><use href="#i-down"/></svg><span class="install-label">Installa app</span><span class="sr-only" hidden>Installa app</span></button></div></div></header>
 <main class="wrap" id="appMain">
 <div id="offlineBanner" class="offline" role="status" hidden>Sei offline. Per cercare medicinali e aprire nuovi fogli illustrativi serve una connessione Internet.</div>
-<section class="intro"><div class="eyebrow">Fogli illustrativi dei medicinali</div><h1>Il bugiardino, a portata di mano.</h1><p>Cerca il farmaco, scegli il dosaggio e seleziona i capitoli da leggere o stampare. Il PDF completo AIFA è sempre disponibile.</p></section>
-<section class="search-box" aria-label="Ricerca medicinali"><form id="searchForm"><label for="query" class="search-label">Nome del farmaco o principio attivo</label><div class="search-row"><div class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="query" name="query" type="search" placeholder="Es. Tachipirina, diazepam…" required minlength="2" maxlength="120" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="queryHelp"></div><button id="searchBtn" class="primary" type="submit"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Cerca</span></button></div><div class="examples" id="queryHelp"><span>Prova con</span><button type="button" class="chip" data-example="Tachipirina">Tachipirina</button><button type="button" class="chip" data-example="Diazepam">Diazepam</button><button type="button" class="chip" data-example="Aspirina">Aspirina</button></div></form><div class="aic-tools" id="aicTools">
+<section class="search-box" aria-label="Ricerca medicinali"><form id="searchForm"><label for="query" class="search-label sr-only">Nome del farmaco o principio attivo</label><div class="search-row"><div class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="query" name="query" type="search" placeholder="Nome o principio attivo" required minlength="2" maxlength="120" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="queryHelp"></div><button id="searchBtn" class="primary" type="submit"><svg aria-hidden="true"><use href="#i-search"/></svg><span>Cerca</span></button></div><div class="examples" id="queryHelp"><button type="button" class="chip" data-example="Tachipirina">Tachipirina</button><button type="button" class="chip" data-example="Diazepam">Diazepam</button><button type="button" class="chip" data-example="Aspirina">Aspirina</button></div></form><div class="aic-tools" id="aicTools">
   <div class="aic-actions" role="group" aria-label="Riconoscimento dalla confezione">
-    <span class="aic-label">Oppure:</span>
-    <button class="chip aic-control" type="button" id="aicCam" aria-controls="aicVideoBox" aria-expanded="false">Fotocamera</button>
-    <button class="chip aic-control" type="button" id="aicPhoto" aria-controls="aicPhotoBox" aria-expanded="false">Foto</button>
-    <button class="chip aic-control" type="button" id="aicManual" aria-controls="aicManualBox" aria-expanded="false">Codice AIC</button>
+    <button class="chip aic-control" type="button" id="aicCam" aria-controls="aicVideoBox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="m8 6 2-3h4l2 3"/><circle cx="12" cy="13" r="3"/></svg>Fotocamera</button>
+    <button class="chip aic-control" type="button" id="aicPhoto" aria-controls="aicPhotoBox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="8" r="1"/><path d="m3 17 5-5 4 4 3-3 6 6"/></svg>Foto</button>
+    <button class="chip aic-control" type="button" id="aicManual" aria-controls="aicManualBox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M8 5v14m4-14v14m4-14v14m4-14v14"/></svg>Codice AIC</button>
   </div>
-  <div class="aic-video" id="aicVideoBox" hidden>
+  <dialog class="aic-video" id="aicVideoBox" aria-labelledby="cameraTitle" hidden>
+    <div class="cam-head"><h2 id="cameraTitle">Inquadra il codice</h2><button class="chip aic-control" type="button" id="aicStop" autofocus>Chiudi fotocamera</button></div>
     <div class="aic-view"><video id="aicVideo" muted playsinline aria-label="Anteprima fotocamera"></video></div>
-    <p class="aic-hint">Inquadra un solo codice: le barre del bollino AIC o il quadrato Data Matrix.</p>
-    <button class="chip aic-control" type="button" id="aicStop">Chiudi fotocamera</button>
-  </div>
+    <p class="aic-hint">Centra le barre del bollino oppure il quadrato Data Matrix.</p>
+    <p class="aic-hint" id="camLive" role="status"></p>
+  </dialog>
   <div class="aic-panel" id="aicPhotoBox" hidden>
     <button class="chip aic-control" type="button" id="aicTake">Scatta una foto</button>
     <button class="chip aic-control" type="button" id="aicChoose">Scegli una foto</button>
@@ -72,7 +126,7 @@ dialog{color:var(--ink);border:1px solid var(--line);border-radius:20px;backgrou
     <details class="aic-hint"><summary>Fonte e limiti del riconoscimento</summary>Archivio <a href="https://www.aifa.gov.it/it/fatturazione-elettronica-aic1" target="_blank" rel="noopener noreferrer">AIFA</a> del 4 dicembre 2026, estratto adattato (<a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>). Verifica che il risultato coincida con la confezione. Le foto sono elaborate sul dispositivo; per consultare i documenti AIFA serve internet.</details>
   </div>
 </div>
-<div class="source-line"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Fonte:</span><a href="https://medicinali.aifa.gov.it/it/" target="_blank" rel="noopener noreferrer">AIFA Medicinali</a><span>· Documenti originali · App indipendente</span></div></section>
+<div class="source-line"><svg aria-hidden="true"><use href="#i-check"/></svg><span>Fonte:</span><a href="https://medicinali.aifa.gov.it/it/" target="_blank" rel="noopener noreferrer">AIFA Medicinali</a></div></section>
 <div id="fileHint" class="file-hint" hidden>Stai usando il file HTML. Per installare l’app sul telefono, <a id="onlineLink" href="https://bugiardini-giorgio.pigreco55.chatgpt.site" target="_blank" rel="noopener noreferrer">apri la versione online</a>.</div>
 <div id="searchStatus" class="status" role="status" aria-live="polite"></div>
 <div id="welcome" class="welcome"><div class="mark"><svg aria-hidden="true"><use href="#i-file"/></svg></div><p><strong>Dosaggi, formulazioni e confezioni</strong>Trova compresse, gocce, sciroppi e altre forme. Apri il foglio illustrativo, scaricalo o stampalo.</p></div>
@@ -446,6 +500,22 @@ $('topicNone').addEventListener('click',()=>{$('topicChecks').querySelectorAll('
       of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
+</script>
+<script>
+(() => {
+  const box=document.getElementById('aicVideoBox');
+  const status=document.getElementById('aicStatus');
+  const live=document.getElementById('camLive');
+  const close=document.getElementById('aicStop');
+  const sync=()=>{
+    if(box.hidden){if(box.open)box.close();live.textContent='';return;}
+    if(!box.open)box.showModal();
+    if(live.textContent!==status.textContent)live.textContent=status.textContent;
+  };
+  new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(sync).observe(status,{childList:true});
+  box.addEventListener('cancel',e=>{e.preventDefault();close.click();});
+})();
 </script>
 <script defer src="./lettore-aifa.js"></script>
 </body>
